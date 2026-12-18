@@ -1,0 +1,17 @@
+.agent-engineer/
+__pycache__/
+*.pyc
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Env files (keep the example)
+.env*
+!.env.example
+
+.vercel/

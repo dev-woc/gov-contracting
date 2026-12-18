@@ -1,0 +1,3 @@
+-- Not applied by any script/CI. Apply manually to a dev branch only after review.
+--
+-- Placeholder: no tables yet. The real schema belongs to WAY-250 and later.
