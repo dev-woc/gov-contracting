@@ -26,6 +26,28 @@ and milestones.
 Next.js (App Router) + Neon (Postgres), deployed on Vercel. See PRD for
 data sources and the pool-LLM scoring/drafting approach.
 
+## Development
+
+Requires Node 24 (see `.nvmrc`; 24.15 or later recommended).
+
+```sh
+npm ci
+npm run dev        # start the dev server
+npm run lint        # eslint .
+npm run typecheck   # tsc --noEmit
+npm test            # vitest run
+npm run build       # next build
+```
+
+Copy `.env.example` to `.env.local` and fill in `DATABASE_URL` for local
+work against a Neon database. The app builds and tests without
+`DATABASE_URL` set — it's only read lazily, at query time, by
+`src/lib/env.ts` / `src/lib/db.ts`.
+
+`db/schema.sql` is committed for reference only. No script or CI step
+applies it automatically; it must be run manually against a dev branch
+after review.
+
 ## Boundaries
 
 - Never submits a bid, signs anything, or touches SAM.gov/Login.gov/banking
