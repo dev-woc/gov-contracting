@@ -16,6 +16,24 @@ export function getDatabaseUrl(
   return value;
 }
 
+export function getDiscordWebhookUrl(
+  env: Partial<Record<string, string>> = process.env,
+): string | undefined {
+  const value = env.DISCORD_WEBHOOK_URL;
+
+  if (!value) {
+    return undefined;
+  }
+
+  if (!value.startsWith("https://discord.com/api/webhooks/")) {
+    throw new Error(
+      "Invalid environment variable DISCORD_WEBHOOK_URL: must start with https://discord.com/api/webhooks/",
+    );
+  }
+
+  return value;
+}
+
 export function getSamApiKey(
   env: Partial<Record<string, string>> = process.env,
 ): string {

@@ -48,6 +48,30 @@ work against a Neon database. The app builds and tests without
 applies it automatically; it must be run manually against a dev branch
 after review.
 
+## Registration status tracker
+
+Tracks Way Of Code LLC's SAM.gov registration status (Not Started /
+Login.gov pending / CAGE pending / Active) as an append-only history in
+`sam_registration_status_events`. There is no UI or API route for this yet
+(see `docs/PRD.md` milestone 7, blocked on WAY-255) — status is updated
+manually from whatever Jordan reports, by calling
+`changeRegistrationStatus()` directly.
+
+A status change posts a short update to Discord via an incoming webhook.
+Set the webhook URL in the `DISCORD_WEBHOOK_URL` environment variable (see
+`env.example`); no value is written down anywhere in this repo. If the
+variable is unset, notifications are skipped and reported as
+not-configured rather than failing.
+
+The migration in `db/migrations/0001_sam_registration_status.sql` is
+committed for reference only — nothing in `package.json`, CI, or `src/`
+applies it automatically; run it manually against a dev branch after
+review, same as `db/schema.sql`.
+
+No credentials, EINs, routing numbers, CAGE codes, or SAM.gov/Login.gov
+secrets are ever stored in a status note — notes and names are checked
+against common credential patterns before being written.
+
 ## SAM.gov opportunity ingestion
 
 A daily cron job (`src/app/api/cron/sam-ingest/route.ts`) pulls recently
