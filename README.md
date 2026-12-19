@@ -72,6 +72,46 @@ No credentials, EINs, routing numbers, CAGE codes, or SAM.gov/Login.gov
 secrets are ever stored in a status note — notes and names are checked
 against common credential patterns before being written.
 
+## SAM.gov opportunity ingestion
+
+A daily cron job (`src/app/api/cron/sam-ingest/route.ts`) pulls recently
+posted opportunities from the [SAM.gov Opportunities public API]
+(https://open.gsa.gov/api/get-opportunities-public-api/) and upserts them
+into `sam_opportunities` (see `db/schema.sql`). It's idempotent — rerunning
+it for an overlapping window only updates `last_seen_at`.
+
+Env vars:
+
+- `SAM_GOV_API_KEY` — required. A personal SAM.gov API key. Read via
+  `getSamApiKey()`; never logged or included in error messages.
+- `CRON_SECRET` — required for the cron route to run. Vercel Cron sends it
+  as `Authorization: Bearer <secret>`; the route returns 401 without a
+  matching header.
+- `SAM_GOV_MAX_PAGES` — optional, defaults to `2`. Caps how many pages of
+  results a single run fetches.
+
+The cron schedule is set in `vercel.json` to once a day
+(`0 11 * * *`), which fits both a Vercel Hobby plan (max once/day) and a
+personal SAM.gov key's small daily request cap — Jordan's personal key is
+likely capped at 10 requests/day with no entity role.
+
+`award.amount` is the only dollar figure the API exposes; there is no
+estimated-value or ceiling field, so none is stored or displayed.
+
+### Recording a fixture
+
+Tests that exercise real API response shapes are skipped until a fixture
+exists, because the coder has no SAM.gov key. To record one, run (using
+one of the small daily request budget):
+
+```sh
+SAM_GOV_API_KEY=... node scripts/record-sam-fixture.mjs
+```
+
+This makes one real request and writes the untouched response body to
+`src/lib/sam/__fixtures__/opportunities-<date>.json`, redacting the API key
+anywhere it appears in the body.
+
 ## Boundaries
 
 - Never submits a bid, signs anything, or touches SAM.gov/Login.gov/banking
