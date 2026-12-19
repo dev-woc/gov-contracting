@@ -1,0 +1,1411 @@
+{
+  "totalRecords": 2746,
+  "limit": 25,
+  "offset": 0,
+  "opportunitiesData": [
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0010427PTA45",
+        "amount": "30870",
+        "awardee": {
+          "name": "AQUA-CHEM, INC."
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "4130",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=fc60da6ae8314168a86cf253172d8da7",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=fc60da6ae8314168a86cf253172d8da7&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "fc60da6ae8314168a86cf253172d8da7",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "TYLER.L.CURFMAN.CIV@US.NAVY.MIL",
+          "fullName": "TYLER CURFMAN, N771.13, PHONE (717)605-3080, FAX (717)605-7317, EMAIL TYLER.L.CURFMAN.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "41--COOLER ASSY LO, IN REPAIR/MODIFICATION OF",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/fc60da6ae8314168a86cf253172d8da7/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-15",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "5330",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=f39e0543481c43348f5ec5e93a8cb883",
+      "fullParentPathCode": "070.7008.70ZU01",
+      "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.CG-SEA-C21",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=f39e0543481c43348f5ec5e93a8cb883&limit=1"
+        }
+      ],
+      "naicsCode": "339991",
+      "naicsCodes": [
+        "339991"
+      ],
+      "noticeId": "f39e0543481c43348f5ec5e93a8cb883",
+      "officeAddress": {
+        "zipcode": "23510",
+        "city": "Norfolk",
+        "countryCode": "USA",
+        "state": "VA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "Donna.M.Scandaliato@uscg.mil",
+          "phone": "",
+          "fullName": "DONNA SCANDALIATO"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/33d8957d40c8453aa74789921521d2b0/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/dda3bb96031a49368d62d0bde114bdc8/download"
+      ],
+      "responseDeadLine": "2026-12-31T10:00:00-05:00",
+      "solicitationNumber": "70ZU0127Q20029",
+      "title": "SEAL ASSEMBLY INFLATABLE",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "NONE",
+      "typeOfSetAsideDescription": "No Set aside used",
+      "uiLink": "https://sam.gov/workspace/contract/opp/f39e0543481c43348f5ec5e93a8cb883/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0010427PJA40",
+        "amount": "590818",
+        "awardee": {
+          "name": "ALFA LAVAL INC"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "4330",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=f35881799fef421590825074ac5e1127",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=f35881799fef421590825074ac5e1127&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "f35881799fef421590825074ac5e1127",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "SOPHIE.E.BENSON.CIV@US.NAVY.MIL",
+          "fullName": "SOPHIE BENSON, N7M1.21, PHONE (717)605-6829, EMAIL SOPHIE.E.BENSON.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "43--BOWL ASSEMBLY",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/f35881799fef421590825074ac5e1127/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0010427PJA47",
+        "amount": "700000",
+        "awardee": {
+          "name": "CRANE PUMPS & SYSTEMS PFT CORP"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "4320",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=e3185857015b4bd4a25c69edf2720eb6",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=e3185857015b4bd4a25c69edf2720eb6&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "e3185857015b4bd4a25c69edf2720eb6",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "HILARY.L.GARRETT.CIV@US.NAVY.MIL",
+          "fullName": "HILARY GARRETT, N7M1.1, PHONE (717)605-2375, EMAIL HILARY.L.GARRETT.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "43--PUMP UNIT,CENTRIFUG, IN REPAIR/MODIFICATION OF",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/e3185857015b4bd4a25c69edf2720eb6/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0038327FBC01",
+        "amount": "100100",
+        "awardee": {
+          "name": "DATA LINK SOLUTIONS LLC"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "6130",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=db75e2ffc8aa44d2918b9b1fecc06481",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=db75e2ffc8aa44d2918b9b1fecc06481&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "db75e2ffc8aa44d2918b9b1fecc06481",
+      "officeAddress": {
+        "zipcode": "19111-5098",
+        "city": "PHILADELPHIA",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "PETER.A.KOBRYN.CIV@US.NAVY.MIL",
+          "fullName": "PETER A. KOBRYN, N761.17, PHONE (215)697-4313, EMAIL PETER.A.KOBRYN.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "61--POWER SUPPLY, IN REPAIR/MODIFICATION OF",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/db75e2ffc8aa44d2918b9b1fecc06481/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "SPRMM127PMA50",
+        "amount": "724415",
+        "awardee": {
+          "name": "LOCKHEED MARTIN CORPORATION"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "5998",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=cd6886217f494767ac798bd8c5f29ef1",
+      "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME MECH.SPRMM1",
+      "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=cd6886217f494767ac798bd8c5f29ef1&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "cd6886217f494767ac798bd8c5f29ef1",
+      "officeAddress": {
+        "zipcode": "17055-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "SCOTT.COY@DLA.MIL",
+          "fullName": "SCOTT COY, ZIA6, PHONE (445)737-9260, EMAIL SCOTT.COY@DLA.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "59--CHASSIS, VME, 12 SL",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/cd6886217f494767ac798bd8c5f29ef1/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-28",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "N059",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=cccadfb610094a32a5f6523ab1de13fd",
+      "fullParentPathCode": "057.5700.FA2517",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.FA2517  21 CONS BLDG 350",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=cccadfb610094a32a5f6523ab1de13fd&limit=1"
+        }
+      ],
+      "naicsCode": "238210",
+      "naicsCodes": [
+        "238210"
+      ],
+      "noticeId": "cccadfb610094a32a5f6523ab1de13fd",
+      "officeAddress": {
+        "zipcode": "80914-1117",
+        "city": "PETERSON SFB",
+        "countryCode": "USA",
+        "state": "CO"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "16000",
+          "name": "Colorado Springs"
+        },
+        "state": {
+          "code": "CO",
+          "name": "Colorado"
+        },
+        "zip": "80914",
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "william.bailey.56@spaceforce.mil",
+          "phone": "",
+          "fullName": "A1C William Bailey"
+        },
+        {
+          "fax": "",
+          "type": "secondary",
+          "email": "dorian.maynard.1@spaceforce.mil",
+          "phone": "7195566118",
+          "fullName": "1st Lt. Dorian Maynard"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7965f0c7030749039115f1e3c5fd1e4c/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/983177cc608c4071aa9060be819426c9/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c3974213ba08425a993911014570f155/download"
+      ],
+      "responseDeadLine": "2027-01-13T10:00:00-05:00",
+      "solicitationNumber": "FA251727QA003",
+      "title": "Bldg. 1470 SMART T Power Project",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/cccadfb610094a32a5f6523ab1de13fd/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0010427FAN02",
+        "amount": "557682",
+        "awardee": {
+          "name": "DRS NAVAL POWER SYSTEMS INC"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "6110",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=c54aff0b16a444baae141347c7901b8c",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=c54aff0b16a444baae141347c7901b8c&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "c54aff0b16a444baae141347c7901b8c",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "KRISTEN.L.WARDECKER.CIV@US.NAVY.MIL",
+          "fullName": "KRISTEN WARDECKER, N7M1.23, PHONE (717)605-5665, EMAIL KRISTEN.L.WARDECKER.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "61--PWR ELECTRONIC MOD, IN REPAIR/MODIFICATION OF",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/c54aff0b16a444baae141347c7901b8c/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "N0010427FGH0C",
+        "amount": "31637",
+        "awardee": {
+          "name": "SEALING SPECIALISTS & SERVICE CO"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "5330",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=ac54c9f89f34462c969f46b8e5a9154b",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=ac54c9f89f34462c969f46b8e5a9154b&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "ac54c9f89f34462c969f46b8e5a9154b",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "HUNTER.R.BREON.CIV@US.NAVY.MIL",
+          "fullName": "HUNTER R. BREON, N9432.14, PHONE (771)229-0109, EMAIL HUNTER.R.BREON.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "53--PACKING MATERIAL",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/ac54c9f89f34462c969f46b8e5a9154b/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-02-03",
+      "archiveType": "autocustom",
+      "award": null,
+      "baseType": "Presolicitation",
+      "classificationCode": "4730",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a998c183612d47e883d233be6580c7e4",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a998c183612d47e883d233be6580c7e4&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "a998c183612d47e883d233be6580c7e4",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "HUNTER.R.BREON.CIV@US.NAVY.MIL",
+          "fullName": "HUNTER R. BREON, N9432.14, PHONE (771)229-0109, EMAIL HUNTER.R.BREON.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": "2027-01-19T00:00:00-04:00",
+      "solicitationNumber": "N0010427QBF13",
+      "title": "47--REDUCER,PIPE",
+      "type": "Presolicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/a998c183612d47e883d233be6580c7e4/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-15",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "3950",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a878de3f66e84f70bf274d22ba36fe0d",
+      "fullParentPathCode": "070.7008.70ZU01",
+      "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.CG-SEA-C21",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a878de3f66e84f70bf274d22ba36fe0d&limit=1"
+        }
+      ],
+      "naicsCode": "336611",
+      "naicsCodes": [
+        "336611"
+      ],
+      "noticeId": "a878de3f66e84f70bf274d22ba36fe0d",
+      "officeAddress": {
+        "zipcode": "23510",
+        "city": "Norfolk",
+        "countryCode": "USA",
+        "state": "VA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "Donna.M.Scandaliato@uscg.mil",
+          "phone": "",
+          "fullName": "DONNA SCANDALIATO"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0066f7bf10af434c970ccfe8455b9ab9/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/21b9a60180ef4f92bb98c5084cb7d13f/download"
+      ],
+      "responseDeadLine": "2026-12-31T10:00:00-05:00",
+      "solicitationNumber": "70ZU0127Q20027",
+      "title": "ANCHOR WINDLASS",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "NONE",
+      "typeOfSetAsideDescription": "No Set aside used",
+      "uiLink": "https://sam.gov/workspace/contract/opp/a878de3f66e84f70bf274d22ba36fe0d/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "SPRMM127PMA21",
+        "amount": "642954",
+        "awardee": {
+          "name": "TIMKEN GEARS & SERVICES INC."
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "3120",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a169662446c94dfab73814a1abc4ff9b",
+      "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME MECH.SPRMM1",
+      "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a169662446c94dfab73814a1abc4ff9b&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "a169662446c94dfab73814a1abc4ff9b",
+      "officeAddress": {
+        "zipcode": "17055-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "DAVID.1.MONTEITH@DLA.MIL",
+          "fullName": "DAVID P. MONTEITH, ZIA1, EMAIL DAVID.1.MONTEITH@DLA.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "31--BEARING,SLEEVE - AND SIMILAR REPLACEMENT PARTS",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/a169662446c94dfab73814a1abc4ff9b/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-02-03",
+      "archiveType": "autocustom",
+      "award": null,
+      "baseType": "Presolicitation",
+      "classificationCode": "4730",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a0a05da4582f46d4b9143957cc51c445",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a0a05da4582f46d4b9143957cc51c445&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "a0a05da4582f46d4b9143957cc51c445",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "HUNTER.R.BREON.CIV@US.NAVY.MIL",
+          "fullName": "HUNTER R. BREON, N9432.14, PHONE (771)229-0109, EMAIL HUNTER.R.BREON.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": "2027-01-19T00:00:00-04:00",
+      "solicitationNumber": "N0010427QBF15",
+      "title": "47--ADAPTER ASSY",
+      "type": "Presolicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/a0a05da4582f46d4b9143957cc51c445/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "SPRMM127CMA02",
+        "amount": "584021",
+        "awardee": {
+          "name": "LOCKHEED MARTIN CORPORATION"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "5998",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=86ea47defa62417d96e9d8fccf64fba6",
+      "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME MECH.SPRMM1",
+      "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=86ea47defa62417d96e9d8fccf64fba6&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "86ea47defa62417d96e9d8fccf64fba6",
+      "officeAddress": {
+        "zipcode": "17055-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "RYAN.BRENNAN@DLA.MIL",
+          "fullName": "RYAN M. BRENNAN, ZIA7, PHONE (445)737-9728, EMAIL RYAN.BRENNAN@DLA.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "59--CCA,ANALOG",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/86ea47defa62417d96e9d8fccf64fba6/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-22",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "X1AA",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=7f05743337904f2799dce61839c1dbe0",
+      "fullParentPathCode": "047.4740.47PA99",
+      "fullParentPathName": "GENERAL SERVICES ADMINISTRATION.PUBLIC BUILDINGS SERVICE.PBS OFFICE OF LEASING",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=7f05743337904f2799dce61839c1dbe0&limit=1"
+        }
+      ],
+      "naicsCode": "531120",
+      "naicsCodes": [
+        "531120"
+      ],
+      "noticeId": "7f05743337904f2799dce61839c1dbe0",
+      "officeAddress": {
+        "zipcode": "20405",
+        "city": "WASHINGTON",
+        "countryCode": "USA",
+        "state": "DC"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "36546",
+          "name": "Inglewood"
+        },
+        "state": {
+          "code": "CA",
+          "name": "California"
+        },
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "thomas.sisson@gsa.gov",
+          "phone": "8172335108",
+          "fullName": "Thomas Sisson"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/34df142c04054d3e934ad7051f375a7d/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/610bfb905fcc4306a5c3322ac007a379/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/71ec6278d8884abe88d85b5030b8e64b/download"
+      ],
+      "responseDeadLine": "2027-01-07T20:00:00-05:00",
+      "solicitationNumber": "6CA1402",
+      "title": "Lease of Office Space within Inglewood, CA. Request for Lease Proposals (RLP) #26NAT02",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/7f05743337904f2799dce61839c1dbe0/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-05",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "U099",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=75507c77ebc1487e861fde780ba801e8",
+      "fullParentPathCode": "017.1700.NAVSEA.NAVSEA WARFARE CTR.N00178",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSEA.NAVSEA WARFARE CENTER.NSWC DAHLGREN",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=75507c77ebc1487e861fde780ba801e8&limit=1"
+        }
+      ],
+      "naicsCode": "611430",
+      "naicsCodes": [
+        "611430"
+      ],
+      "noticeId": "75507c77ebc1487e861fde780ba801e8",
+      "officeAddress": {
+        "zipcode": "22448-5154",
+        "city": "DAHLGREN",
+        "countryCode": "USA",
+        "state": "VA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "state": {
+          "code": "VA",
+          "name": "Virginia"
+        },
+        "zip": "22448",
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "sharon.a.lathroum.civ@us.navy.mil",
+          "phone": "",
+          "fullName": "Sharon Lathroum"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/71f868837d0b47c3a36c1af449155470/download"
+      ],
+      "responseDeadLine": "2026-12-21T16:00:00-05:00",
+      "solicitationNumber": "N0017827Q6634",
+      "title": "Vision One (VO) Humanoid Robotics Event",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/75507c77ebc1487e861fde780ba801e8/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "SPRMM127PMA71",
+        "amount": "35141",
+        "awardee": {
+          "name": "FM AF, LLC"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "6105",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=6e0decebd3704b08977ce2f2a38d86a8",
+      "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME MECH.SPRMM1",
+      "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=6e0decebd3704b08977ce2f2a38d86a8&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "6e0decebd3704b08977ce2f2a38d86a8",
+      "officeAddress": {
+        "zipcode": "17055-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "NICHOLAS.BIRBECK@DLA.MIL",
+          "fullName": "NICHOLAS BIRBECK, ZIA3, EMAIL NICHOLAS.BIRBECK@DLA.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "61--MOTOR,AC 2.0HP 360",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/6e0decebd3704b08977ce2f2a38d86a8/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2026-01-22",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "X1AA",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=543edc381cb241bf91762b73f8ec21f8",
+      "fullParentPathCode": "047.4740.47PA99",
+      "fullParentPathName": "GENERAL SERVICES ADMINISTRATION.PUBLIC BUILDINGS SERVICE.PBS OFFICE OF LEASING",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=543edc381cb241bf91762b73f8ec21f8&limit=1"
+        }
+      ],
+      "naicsCode": "531120",
+      "naicsCodes": [
+        "531120"
+      ],
+      "noticeId": "543edc381cb241bf91762b73f8ec21f8",
+      "officeAddress": {
+        "zipcode": "20405",
+        "city": "WASHINGTON",
+        "countryCode": "USA",
+        "state": "DC"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "75000",
+          "name": "Tulsa"
+        },
+        "state": {
+          "code": "OK",
+          "name": "Oklahoma"
+        },
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "eli.cruz-almonte@gsa.gov",
+          "phone": "3474154802",
+          "fullName": "Eli Cruz-Almonte"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5a2cb9f0b6074b61afbf069c5e755f9d/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f0a9951bc3fd4bebacd3434faff0cfe1/download"
+      ],
+      "responseDeadLine": "2026-01-07T20:00:00-05:00",
+      "solicitationNumber": "Tulsa",
+      "title": "Lease of Office Space within Tulsa, OK. Request for Lease Proposals (RLP) #26NAT02",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/543edc381cb241bf91762b73f8ec21f8/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-05",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "J020",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=432046260cb648d99b97e25f631e70d2",
+      "fullParentPathCode": "070.7008.70ZU01",
+      "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.CG-SEA-C21",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=432046260cb648d99b97e25f631e70d2&limit=1"
+        }
+      ],
+      "naicsCode": "336611",
+      "naicsCodes": [
+        "336611"
+      ],
+      "noticeId": "432046260cb648d99b97e25f631e70d2",
+      "officeAddress": {
+        "zipcode": "23510",
+        "city": "Norfolk",
+        "countryCode": "USA",
+        "state": "VA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "64000",
+          "name": "Portsmouth"
+        },
+        "state": {
+          "code": "VA",
+          "name": "Virginia"
+        },
+        "zip": "23703",
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "nichole.a.cundiff@uscg.mil",
+          "phone": "",
+          "fullName": "Nichole Cundiff"
+        },
+        {
+          "fax": "",
+          "type": "secondary",
+          "email": "karla.p.balint@uscg.mil",
+          "phone": "",
+          "fullName": "Karla P. Balint"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/30e8564b97f6478a8e2a7115d6bff69f/download"
+      ],
+      "responseDeadLine": "2026-12-21T15:00:00-05:00",
+      "solicitationNumber": "52000QR270002104",
+      "title": "52000QR270002104-CGC Escanaba Controllable Pitch Propeller Diagnostic",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/432046260cb648d99b97e25f631e70d2/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-02-03",
+      "archiveType": "autocustom",
+      "award": null,
+      "baseType": "Presolicitation",
+      "classificationCode": "4730",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=3fe8932674cc49d5aa0ff7efbc4c6d81",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS MECH.N00104",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS MECHANICSBURG.NAVSUP WEAPON SYSTEMS SUPPORT MECH",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=3fe8932674cc49d5aa0ff7efbc4c6d81&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "3fe8932674cc49d5aa0ff7efbc4c6d81",
+      "officeAddress": {
+        "zipcode": "17050-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "HUNTER.R.BREON.CIV@US.NAVY.MIL",
+          "fullName": "HUNTER R. BREON, N9432.14, PHONE (771)229-0109, EMAIL HUNTER.R.BREON.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": "2027-01-19T00:00:00-04:00",
+      "solicitationNumber": "N0010427QBF14",
+      "title": "47--ADAPTER ASSEMBLY",
+      "type": "Presolicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/3fe8932674cc49d5aa0ff7efbc4c6d81/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-12",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "H342",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=2bfdbf392ec746eea917c5d26ce5cfea",
+      "fullParentPathCode": "070.7008.70ZU01",
+      "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.CG-SEA-C21",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=2bfdbf392ec746eea917c5d26ce5cfea&limit=1"
+        }
+      ],
+      "naicsCode": "336611",
+      "naicsCodes": [
+        "336611"
+      ],
+      "noticeId": "2bfdbf392ec746eea917c5d26ce5cfea",
+      "officeAddress": {
+        "zipcode": "23510",
+        "city": "Norfolk",
+        "countryCode": "USA",
+        "state": "VA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "40950",
+          "name": "Kodiak"
+        },
+        "state": {
+          "code": "AK",
+          "name": "Alaska"
+        },
+        "zip": "99615",
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "CORNELIUS.N.CLAIBORNE@USCG.MIL",
+          "phone": "",
+          "fullName": "CORNELIUS CLAIBORNE"
+        },
+        {
+          "fax": "",
+          "type": "secondary",
+          "email": "karla.p.balint@uscg.mil",
+          "phone": "",
+          "fullName": "Karla P. Balint"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3d773e326feb420992a45c7b64250333/download"
+      ],
+      "responseDeadLine": "2026-12-28T10:00:00-05:00",
+      "solicitationNumber": "52000QR2740001425",
+      "title": "52000QR2740001425- CGC Earl Cunningham FM200 & Fire Panel Inspection",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/2bfdbf392ec746eea917c5d26ce5cfea/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-02",
+      "archiveType": "autocustom",
+      "award": {
+        "date": "2026-12-18T00:00:00-05:00",
+        "number": "SPRMM127FCN07",
+        "amount": "1013328",
+        "awardee": {
+          "name": "LOCKHEED MARTIN CORPORATION"
+        }
+      },
+      "baseType": "Award Notice",
+      "classificationCode": "5998",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=1ce161289c3e446ea86f9bacabb0459e",
+      "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME MECH.SPRMM1",
+      "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME MECHANICSBURG.SPRMM1 DLA MECHANICSBURG",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=1ce161289c3e446ea86f9bacabb0459e&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "1ce161289c3e446ea86f9bacabb0459e",
+      "officeAddress": {
+        "zipcode": "17055-0788",
+        "city": "MECHANICSBURG",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "SHANE.WISOR@DLA.MIL",
+          "fullName": "SHANE J. WISOR, ZIC4, PHONE (445)737-1148, EMAIL SHANE.WISOR@DLA.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": null,
+      "solicitationNumber": "",
+      "title": "59--CIRCUIT CARD ASSEMB",
+      "type": "Award Notice",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/1ce161289c3e446ea86f9bacabb0459e/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-23",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "4020",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=1bb893cad57c43f68c986f4dfb71784c",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP GLS.NAVSUP FLC SAN DIEGO.N00244",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC SAN DIEGO.NAVSUP FLT LOG CTR  SAN DIEGO",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=1bb893cad57c43f68c986f4dfb71784c&limit=1"
+        }
+      ],
+      "naicsCode": "314994",
+      "naicsCodes": [
+        "314994"
+      ],
+      "noticeId": "1bb893cad57c43f68c986f4dfb71784c",
+      "officeAddress": {
+        "zipcode": "92136",
+        "city": "SAN DIEGO",
+        "countryCode": "USA",
+        "state": "CA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "54441",
+          "name": "54441"
+        },
+        "state": {
+          "code": "CA",
+          "name": "California"
+        },
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "delvin.l.moore.civ@us.navy.mil",
+          "phone": "6195566436",
+          "fullName": "Delvin L. Moore"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/18e412530ba34c88b0dee9d109252a84/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8d0f58c182e343d0becadf60535201a2/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e8f52eb274294daca5c483d2496ac6dc/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fdb41bfd32ce40129c0b4c144c331b90/download"
+      ],
+      "responseDeadLine": "2027-01-08T08:00:00-08:00",
+      "solicitationNumber": "N00244-27-Q-0019",
+      "title": "TOW BRIDLE ASSEMBLY",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": "SBA",
+      "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+      "uiLink": "https://sam.gov/workspace/contract/opp/1bb893cad57c43f68c986f4dfb71784c/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-01-22",
+      "archiveType": "auto15",
+      "award": null,
+      "baseType": "Combined Synopsis/Solicitation",
+      "classificationCode": "X1AA",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=192ffc5a1c1b4b5c87d95a81f9803df7",
+      "fullParentPathCode": "047.4740.47PA99",
+      "fullParentPathName": "GENERAL SERVICES ADMINISTRATION.PUBLIC BUILDINGS SERVICE.PBS OFFICE OF LEASING",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=192ffc5a1c1b4b5c87d95a81f9803df7&limit=1"
+        }
+      ],
+      "naicsCode": "531120",
+      "naicsCodes": [
+        "531120"
+      ],
+      "noticeId": "192ffc5a1c1b4b5c87d95a81f9803df7",
+      "officeAddress": {
+        "zipcode": "20405",
+        "city": "WASHINGTON",
+        "countryCode": "USA",
+        "state": "DC"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": {
+        "city": {
+          "code": "65000",
+          "name": "San Antonio"
+        },
+        "state": {
+          "code": "TX",
+          "name": "Texas"
+        },
+        "country": {
+          "code": "USA",
+          "name": "UNITED STATES"
+        }
+      },
+      "pointOfContact": [
+        {
+          "fax": "",
+          "type": "primary",
+          "email": "eli.cruz-almonte@gsa.gov",
+          "phone": "3474154802",
+          "fullName": "Eli Cruz-Almonte"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": [
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/49851e2b82a94df48064c01aae0209c0/download",
+        "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5b17fb48549f4e898cfbcef9c100688b/download"
+      ],
+      "responseDeadLine": "2027-01-07T20:00:00-05:00",
+      "solicitationNumber": "6TX0902",
+      "title": "Lease of Office Space within San Antonio, TX. Request for Lease Proposals (RLP) #26NAT02",
+      "type": "Combined Synopsis/Solicitation",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/192ffc5a1c1b4b5c87d95a81f9803df7/view"
+    },
+    {
+      "active": "Yes",
+      "additionalInfoLink": null,
+      "archiveDate": "2027-02-19",
+      "archiveType": "autocustom",
+      "award": null,
+      "baseType": "Presolicitation",
+      "classificationCode": "4320",
+      "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=1371a2b9099f4551901a15e981cab562",
+      "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+      "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=1371a2b9099f4551901a15e981cab562&limit=1"
+        }
+      ],
+      "naicsCode": null,
+      "naicsCodes": [],
+      "noticeId": "1371a2b9099f4551901a15e981cab562",
+      "officeAddress": {
+        "zipcode": "19111-5098",
+        "city": "PHILADELPHIA",
+        "countryCode": "USA",
+        "state": "PA"
+      },
+      "organizationType": "OFFICE",
+      "placeOfPerformance": null,
+      "pointOfContact": [
+        {
+          "type": "primary",
+          "email": "GRACE.V.MCGINLEY.CIV@US.NAVY.MIL",
+          "fullName": "GRACE Y. MCGINLEY, N733.15, PHONE (215)697-2198, EMAIL GRACE.V.MCGINLEY.CIV@US.NAVY.MIL"
+        }
+      ],
+      "postedDate": "2026-12-19",
+      "resourceLinks": null,
+      "responseDeadLine": "2027-02-04T00:00:00-04:00",
+      "solicitationNumber": "N0038327RBA20",
+      "title": "43--PUMP,RECIPROCATING, IN REPAIR/MODIFICATION OF",
+      "type": "Presolicitation",
+      "typeOfSetAside": null,
+      "typeOfSetAsideDescription": null,
+      "uiLink": "https://sam.gov/workspace/contract/opp/1371a2b9099f4551901a15e981cab562/view"
+    }
+  ],
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://api.sam.gov/prod/opportunities/v2/search?postedFrom=12%2F17%2F2026&postedTo=12%2F19%2F2026&limit=25&offset=0"
+    }
+  ]
+}
