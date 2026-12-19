@@ -4,11 +4,10 @@
 -- raw ingested opportunities so re-running a filter version never mutates
 -- source data.
 --
--- No foreign key to the raw opportunities table: that table doesn't exist
--- yet (WAY-250 ingestion hasn't merged). Add a foreign key on notice_id once
--- it lands.
+-- WAY-250 ingestion (sam_opportunities) has now merged; notice_id references
+-- it with a foreign key below.
 create table if not exists opportunity_filter_results (
-  notice_id text not null,
+  notice_id text not null references sam_opportunities(notice_id),
   filter_version text not null,
   matches boolean not null,
   naics_match boolean not null,
