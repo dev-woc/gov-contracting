@@ -1,5 +1,6 @@
 import type { NeonQueryFunction } from "@neondatabase/serverless";
 import type { SamOpportunityRow } from "@/lib/sam/normalize";
+import { FILTER_VERSION } from "@/lib/opportunity-filter-store";
 import { SCORING_VERSION } from "@/lib/fit-scoring/rules";
 import type { ScoreOpportunityResult } from "@/lib/fit-scoring/score";
 
@@ -52,6 +53,7 @@ export async function selectUnscoredMatches(
   sql: NeonQueryFunction<false, false>,
   scoringVersion: string = SCORING_VERSION,
   limit: number = 20,
+  filterVersion: string = FILTER_VERSION,
 ): Promise<SamOpportunityRow[]> {
   const rows = await sql`
     select so.*
@@ -61,6 +63,7 @@ export async function selectUnscoredMatches(
       on ofs.notice_id = ofr.notice_id
       and ofs.scoring_version = ${scoringVersion}
     where ofr.matches = true
+      and ofr.filter_version = ${filterVersion}
       and ofs.notice_id is null
     order by so.response_deadline nulls last
     limit ${limit}

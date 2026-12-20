@@ -56,6 +56,16 @@ describe("selectUnscoredMatches", () => {
     expect(callArgs).toContain(5);
   });
 
+  it("scopes the query to the given filter version", async () => {
+    const sql = createSqlStub([]);
+
+    await selectUnscoredMatches(sql, "2026-12-19", 5, "2025-10-01");
+
+    expect(sql).toHaveBeenCalledTimes(1);
+    const callArgs = (sql as unknown as ReturnType<typeof vi.fn>).mock.calls[0];
+    expect(callArgs).toContain("2025-10-01");
+  });
+
   it("returns the rows the stub sql resolves with", async () => {
     const fakeRow = { notice_id: "SYNTH-TEST-STORE-3" };
     const sql = createSqlStub([fakeRow]);
