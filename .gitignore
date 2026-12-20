@@ -15,3 +15,10 @@ next-env.d.ts
 !.env.example
 
 .vercel/
+
+# Local scan/cache output -- data/*.py and data/load_and_filter.mjs are
+# committed (reproducible); the raw/derived JSON pulls are not (large,
+# regenerable, no secrets but no reason to version them).
+data/*.jsonl
+data/*.json
+data/.*.swp
