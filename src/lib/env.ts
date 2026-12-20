@@ -65,3 +65,51 @@ export function getSamMaxPages(
 
   return Number.isFinite(parsed) ? parsed : 2;
 }
+
+export function getPoolLlmBaseUrl(
+  env: Partial<Record<string, string>> = process.env,
+): string {
+  const value = env.POOL_LLM_BASE_URL;
+
+  if (!value) {
+    throw new Error(
+      "Missing required environment variable: POOL_LLM_BASE_URL",
+    );
+  }
+
+  if (!/^https?:\/\//.test(value)) {
+    throw new Error(
+      "Invalid environment variable POOL_LLM_BASE_URL: must start with http:// or https://",
+    );
+  }
+
+  return value.replace(/\/+$/, "");
+}
+
+export function getPoolLlmApiKey(
+  env: Partial<Record<string, string>> = process.env,
+): string {
+  const value = env.POOL_LLM_API_KEY;
+
+  if (!value) {
+    throw new Error(
+      "Missing required environment variable: POOL_LLM_API_KEY",
+    );
+  }
+
+  return value;
+}
+
+export function getPoolLlmFitModel(
+  env: Partial<Record<string, string>> = process.env,
+): string {
+  const value = env.POOL_LLM_FIT_MODEL;
+
+  if (!value) {
+    throw new Error(
+      "Missing required environment variable: POOL_LLM_FIT_MODEL",
+    );
+  }
+
+  return value;
+}
