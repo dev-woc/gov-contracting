@@ -112,6 +112,40 @@ This makes one real request and writes the untouched response body to
 `src/lib/sam/__fixtures__/opportunities-<date>.json`, redacting the API key
 anywhere it appears in the body.
 
+## Fit scoring
+
+A rules + pool-LLM fit score for each opportunity that already matched the
+NAICS/set-aside/dollar-threshold filter (`src/lib/opportunity-filter.ts`).
+Rule-based sub-scores (`src/lib/fit-scoring/rules.ts`) cover the deadline
+and dollar range; a "can we actually deliver this" sub-score comes from a
+pool-LLM call (`src/lib/fit-scoring/pool-llm.ts`). The combined score is
+computed in `src/lib/fit-scoring/score.ts` and stored by
+`src/lib/fit-scoring/store.ts` — never acted on automatically (no drafts,
+no Discord posts, no status changes; see `docs/PRD.md` §3.2).
+
+The pool LLM is the house gateway (CliProxyAPI), never local Ollama — see
+`docs/PRD.md` §5. There is a cron route
+(`src/app/api/cron/fit-score/route.ts`) but **no schedule is configured**
+for it in `vercel.json` yet.
+
+Env vars:
+
+- `POOL_LLM_BASE_URL` — required. Base URL of the pool-LLM gateway (for
+  example `http://localhost:8317` for a local CLIProxyAPI instance), with
+  no trailing slash. Read via `getPoolLlmBaseUrl()`.
+- `POOL_LLM_API_KEY` — required. Client key for the gateway, sent as
+  `Authorization: Bearer <key>`. Read via `getPoolLlmApiKey()`; never
+  logged or included in error messages.
+- `POOL_LLM_FIT_MODEL` — required, no default. A model ID the gateway
+  exposes for fit-scoring calls (light/standard tier). List available
+  models with `GET {POOL_LLM_BASE_URL}/v1/models` and pick one from there
+  — this repo does not hardcode a model ID. Read via
+  `getPoolLlmFitModel()`.
+
+The migration in `db/migrations/0002_opportunity_fit_scores.sql` is
+committed for reference only — same manual-apply rule as the other
+migrations above.
+
 ## Boundaries
 
 - Never submits a bid, signs anything, or touches SAM.gov/Login.gov/banking
