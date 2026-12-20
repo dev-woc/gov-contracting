@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSql } from "@/lib/db";
 import {
   getDashboardSummary,
@@ -35,6 +36,14 @@ export default async function Home() {
       <p style={{ color: "#555", marginTop: 0 }}>
         Way Of Code LLC &mdash; SAM.gov opportunity pipeline
       </p>
+
+      <nav style={{ marginBottom: 20 }}>
+        <Link href="/opportunities">Opportunities</Link>
+        {" | "}
+        <Link href="/drafts">Drafts</Link>
+        {" | "}
+        <Link href="/registration">Registration status</Link>
+      </nav>
 
       <section style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "20px 0" }}>
         <StatCard label="Opportunities ingested" value={summary.totalOpportunities} />

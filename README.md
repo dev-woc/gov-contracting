@@ -52,10 +52,10 @@ after review.
 
 Tracks Way Of Code LLC's SAM.gov registration status (Not Started /
 Login.gov pending / CAGE pending / Active) as an append-only history in
-`sam_registration_status_events`. There is no UI or API route for this yet
-(see `docs/PRD.md` milestone 7, blocked on WAY-255) — status is updated
-manually from whatever Jordan reports, by calling
-`changeRegistrationStatus()` directly.
+`sam_registration_status_events`. A read-only view of this history is at
+`/registration` (see "Dashboard" below) — status is still updated manually
+from whatever Jordan reports, by calling `changeRegistrationStatus()`
+directly; there's no write path from the UI.
 
 A status change posts a short update to Discord via an incoming webhook.
 Set the webhook URL in the `DISCORD_WEBHOOK_URL` environment variable (see
@@ -145,6 +145,32 @@ Env vars:
 The migration in `db/migrations/0002_opportunity_fit_scores.sql` is
 committed for reference only — same manual-apply rule as the other
 migrations above.
+
+## Dashboard
+
+Three read-only routes, all server components that query the database
+directly (no API routes, no client-side DB access) via
+`src/lib/dashboard/queries.ts`:
+
+- `/opportunities` — ingested opportunities that matched the NAICS/set-
+  aside/dollar-threshold filter, with their fit scores, newest/highest-
+  scored first.
+- `/drafts` — generated quote/response drafts, split into "Pending review"
+  and "Reviewed". The draft generator itself (PRD milestone 6) hasn't been
+  built yet, so this always shows a "not yet available" placeholder until
+  `opportunity_drafts` (`db/migrations/0003_opportunity_drafts.sql`) is
+  applied and populated — nothing here is ever sample data.
+- `/registration` — the SAM.gov registration status history described
+  above.
+
+All three pages are read-only (no forms, no mutations) and render
+`export const dynamic = "force-dynamic"` so `next build` never needs
+`DATABASE_URL`. A database error renders a generic "Could not load data
+from the database." message — never the underlying error or connection
+string.
+
+The migration in `db/migrations/0003_opportunity_drafts.sql` is committed
+for reference only — same manual-apply rule as the other migrations above.
 
 ## Boundaries
 
