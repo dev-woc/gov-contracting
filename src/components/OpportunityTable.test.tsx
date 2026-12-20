@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import OpportunityTable from "@/components/OpportunityTable";
 import type { DashboardOpportunity } from "@/lib/dashboard/queries";
 
@@ -10,15 +10,18 @@ function makeOpportunity(overrides: Partial<DashboardOpportunity> = {}): Dashboa
     solicitationNumber: "SOL-1",
     naicsCode: "541512",
     setAsideCode: "SBA",
+    setAsideDescription: "Small Business Set Aside",
     awardAmount: 125000,
     postedDate: new Date("2026-12-01T00:00:00Z"),
     responseDeadline: new Date("2026-12-20T00:00:00Z"),
     uiLink: "https://sam.gov/opp/NOTICE-1",
     matches: true,
+    honestlyEligible: true,
     overallScore: 87,
     deliverabilityScore: 90,
     deadlineScore: 80,
     dollarScore: 70,
+    rationale: null,
     scoredAt: new Date("2026-12-05T00:00:00Z"),
     ...overrides,
   };
@@ -64,5 +67,34 @@ describe("OpportunityTable", () => {
   it("renders a fallback message when there are no opportunities", () => {
     render(<OpportunityTable opportunities={[]} />);
     expect(screen.getByText("No matching opportunities ingested yet.")).toBeDefined();
+  });
+
+  it("renders eligibility status based on honestlyEligible", () => {
+    const { container } = render(
+      <OpportunityTable
+        opportunities={[
+          makeOpportunity({ noticeId: "NOTICE-ELIGIBLE", honestlyEligible: true }),
+          makeOpportunity({ noticeId: "NOTICE-INELIGIBLE", honestlyEligible: false }),
+        ]}
+      />,
+    );
+
+    expect(within(container).getByText("Yes")).toBeDefined();
+    expect(within(container).getByText("No (cert)")).toBeDefined();
+  });
+
+  it("renders without throwing when date fields are a string or undefined", () => {
+    const { container } = render(
+      <OpportunityTable
+        opportunities={[
+          makeOpportunity({
+            responseDeadline: "2027-01-01T00:00:00Z" as unknown as Date,
+            postedDate: undefined as unknown as Date,
+          }),
+        ]}
+      />,
+    );
+
+    expect(within(container).getByText("Test opportunity title")).toBeDefined();
   });
 });

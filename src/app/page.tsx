@@ -4,13 +4,9 @@ import {
   getDashboardSummary,
   getMatchedOpportunities,
 } from "@/lib/dashboard/queries";
+import OpportunityTable from "@/components/OpportunityTable";
 
 export const dynamic = "force-dynamic";
-
-function formatMoney(amount: number | null): string {
-  if (amount == null) return "—";
-  return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-}
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -87,57 +83,7 @@ export default async function Home() {
         sorted by fit score then deadline.
       </p>
 
-      <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 12 }}>
-        <thead>
-          <tr style={{ textAlign: "left", borderBottom: "2px solid #333" }}>
-            <th style={{ padding: "8px 6px" }}>Title</th>
-            <th style={{ padding: "8px 6px" }}>NAICS</th>
-            <th style={{ padding: "8px 6px" }}>Set-aside</th>
-            <th style={{ padding: "8px 6px" }}>Award $</th>
-            <th style={{ padding: "8px 6px" }}>Deadline</th>
-            <th style={{ padding: "8px 6px" }}>Fit score</th>
-            <th style={{ padding: "8px 6px" }}>Eligible?</th>
-          </tr>
-        </thead>
-        <tbody>
-          {opportunities.length === 0 && (
-            <tr>
-              <td colSpan={7} style={{ padding: 16, color: "#777" }}>
-                No open opportunities currently pass the filter.
-              </td>
-            </tr>
-          )}
-          {opportunities.map((opp) => (
-            <tr key={opp.noticeId} style={{ borderBottom: "1px solid #eee" }}>
-              <td style={{ padding: "8px 6px" }}>
-                {opp.uiLink ? (
-                  <a href={opp.uiLink} target="_blank" rel="noreferrer">
-                    {opp.title ?? opp.noticeId}
-                  </a>
-                ) : (
-                  opp.title ?? opp.noticeId
-                )}
-              </td>
-              <td style={{ padding: "8px 6px" }}>{opp.naicsCode ?? "—"}</td>
-              <td style={{ padding: "8px 6px" }}>{opp.setAsideCode ?? "—"}</td>
-              <td style={{ padding: "8px 6px" }}>{formatMoney(opp.awardAmount)}</td>
-              <td style={{ padding: "8px 6px" }}>{formatDate(opp.responseDeadline)}</td>
-              <td style={{ padding: "8px 6px" }}>
-                {opp.overallScore != null ? opp.overallScore : "not scored"}
-              </td>
-              <td style={{ padding: "8px 6px" }}>
-                {opp.honestlyEligible ? (
-                  <span style={{ color: "#1a7a1a" }}>Yes</span>
-                ) : (
-                  <span style={{ color: "#a33" }} title="Requires a cert WOC doesn't hold">
-                    No (cert)
-                  </span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <OpportunityTable opportunities={opportunities} />
     </main>
   );
 }

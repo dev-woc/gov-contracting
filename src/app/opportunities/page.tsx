@@ -1,5 +1,5 @@
 import { getSql } from "@/lib/db";
-import { listScoredOpportunities, type DashboardOpportunity } from "@/lib/dashboard/queries";
+import { getMatchedOpportunities, type DashboardOpportunity } from "@/lib/dashboard/queries";
 import OpportunityTable from "@/components/OpportunityTable";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +9,7 @@ export default async function OpportunitiesPage() {
 
   try {
     const sql = getSql();
-    opportunities = await listScoredOpportunities(sql);
+    opportunities = await getMatchedOpportunities(sql);
   } catch (error) {
     console.error(error);
   }

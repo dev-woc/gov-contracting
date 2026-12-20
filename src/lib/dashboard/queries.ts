@@ -15,22 +15,6 @@ import { STATUS_LABELS, type RegistrationStatus, type StatusEvent } from "@/lib/
 // WAY-251 (PR #3) for why this is narrower than SMALL_BUSINESS_SET_ASIDE_CODES.
 export const HONEST_SET_ASIDE_CODES = ["SBA", "SBP"] as const;
 
-export type MatchedOpportunity = {
-  noticeId: string;
-  title: string | null;
-  naicsCode: string | null;
-  setAsideCode: string | null;
-  setAsideDescription: string | null;
-  awardAmount: number | null;
-  responseDeadline: string | null;
-  uiLink: string | null;
-  matches: boolean;
-  honestlyEligible: boolean;
-  overallScore: number | null;
-  deliverabilityScore: number | null;
-  rationale: unknown;
-};
-
 export type LatestRegistration = {
   status: RegistrationStatus;
   statusLabel: string;
@@ -56,7 +40,8 @@ export async function getDashboardSummary(
       from sam_opportunities so
       join opportunity_filter_results ofr
         on ofr.notice_id = so.notice_id and ofr.filter_version = ${FILTER_VERSION}
-      left join opportunity_fit_scores fs on fs.notice_id = so.notice_id
+      left join opportunity_fit_scores fs
+        on fs.notice_id = so.notice_id and fs.scoring_version = ${SCORING_VERSION}
       where ofr.matches = true
     `,
     sql`select count(*) as total from sam_opportunities`,
@@ -102,78 +87,24 @@ export async function getDashboardSummary(
   };
 }
 
-export async function getMatchedOpportunities(
-  sql: NeonQueryFunction<false, false>,
-  limit = 200,
-): Promise<MatchedOpportunity[]> {
-  const rows = await sql`
-    select
-      so.notice_id,
-      so.title,
-      so.naics_code,
-      so.set_aside_code,
-      so.set_aside_description,
-      so.award_amount,
-      so.response_deadline,
-      so.ui_link,
-      ofr.matches,
-      ofr.set_aside_match,
-      fs.overall_score,
-      fs.deliverability_score,
-      fs.rationale
-    from sam_opportunities so
-    join opportunity_filter_results ofr
-      on ofr.notice_id = so.notice_id and ofr.filter_version = ${FILTER_VERSION}
-    left join opportunity_fit_scores fs
-      on fs.notice_id = so.notice_id
-    where ofr.matches = true
-      and (so.response_deadline is null or so.response_deadline >= now())
-    order by fs.overall_score desc nulls last, so.response_deadline asc nulls last
-    limit ${limit}
-  `;
-
-  return (rows as Record<string, unknown>[]).map((row) => {
-    const setAsideMatch = Boolean(row.set_aside_match);
-    const setAsideCode = row.set_aside_code as string | null;
-    const honestlyEligible = setAsideMatch
-      ? setAsideCode != null &&
-        (HONEST_SET_ASIDE_CODES as readonly string[]).includes(setAsideCode)
-      : true;
-
-    return {
-      noticeId: String(row.notice_id),
-      title: row.title as string | null,
-      naicsCode: row.naics_code as string | null,
-      setAsideCode,
-      setAsideDescription: row.set_aside_description as string | null,
-      awardAmount: row.award_amount != null ? Number(row.award_amount) : null,
-      responseDeadline: row.response_deadline ? String(row.response_deadline) : null,
-      uiLink: row.ui_link as string | null,
-      matches: Boolean(row.matches),
-      honestlyEligible,
-      overallScore: row.overall_score != null ? Number(row.overall_score) : null,
-      deliverabilityScore:
-        row.deliverability_score != null ? Number(row.deliverability_score) : null,
-      rationale: row.rationale ?? null,
-    };
-  });
-}
-
 export type DashboardOpportunity = {
   noticeId: string;
   title: string | null;
   solicitationNumber: string | null;
   naicsCode: string | null;
   setAsideCode: string | null;
+  setAsideDescription: string | null;
   awardAmount: number | null;
   postedDate: Date | null;
   responseDeadline: Date | null;
   uiLink: string | null;
   matches: boolean | null;
+  honestlyEligible: boolean;
   overallScore: number | null;
   deliverabilityScore: number | null;
   deadlineScore: number | null;
   dollarScore: number | null;
+  rationale: unknown;
   scoredAt: Date | null;
 };
 
@@ -204,95 +135,82 @@ function toStringOrNull(value: unknown): string | null {
 }
 
 function mapOpportunityRow(row: SqlRow): DashboardOpportunity {
+  const setAsideMatch = Boolean(row.set_aside_match);
+  const setAsideCode = toStringOrNull(row.set_aside_code);
+  const honestlyEligible = setAsideMatch
+    ? setAsideCode != null && (HONEST_SET_ASIDE_CODES as readonly string[]).includes(setAsideCode)
+    : true;
+
   return {
     noticeId: String(row.notice_id),
     title: toStringOrNull(row.title),
     solicitationNumber: toStringOrNull(row.solicitation_number),
     naicsCode: toStringOrNull(row.naics_code),
-    setAsideCode: toStringOrNull(row.set_aside_code),
+    setAsideCode,
+    setAsideDescription: toStringOrNull(row.set_aside_description),
     awardAmount: toNumber(row.award_amount),
     postedDate: toDate(row.posted_date),
     responseDeadline: toDate(row.response_deadline),
     uiLink: toStringOrNull(row.ui_link),
     matches: row.matches === null || row.matches === undefined ? null : Boolean(row.matches),
+    honestlyEligible,
     overallScore: toNumber(row.overall_score),
     deliverabilityScore: toNumber(row.deliverability_score),
     deadlineScore: toNumber(row.deadline_score),
     dollarScore: toNumber(row.dollar_score),
+    rationale: row.rationale ?? null,
     scoredAt: toDate(row.scored_at),
   };
 }
 
-export type ListScoredOpportunitiesOptions = {
+export type GetMatchedOpportunitiesOptions = {
   filterVersion?: string;
   scoringVersion?: string;
   limit?: number;
-  includeUnmatched?: boolean;
+  includeExpired?: boolean;
 };
 
-export async function listScoredOpportunities(
+export async function getMatchedOpportunities(
   sql: NeonQueryFunction<false, false>,
-  options: ListScoredOpportunitiesOptions = {},
+  options: GetMatchedOpportunitiesOptions = {},
 ): Promise<DashboardOpportunity[]> {
   const {
     filterVersion = FILTER_VERSION,
     scoringVersion = SCORING_VERSION,
-    limit = 100,
-    includeUnmatched = false,
+    limit = 200,
+    includeExpired = false,
   } = options;
 
-  const rows = includeUnmatched
-    ? await sql`
-        select
-          so.notice_id,
-          so.title,
-          so.solicitation_number,
-          so.naics_code,
-          so.set_aside_code,
-          so.award_amount,
-          so.posted_date,
-          so.response_deadline,
-          so.ui_link,
-          ofr.matches,
-          ofs.overall_score,
-          ofs.deliverability_score,
-          ofs.deadline_score,
-          ofs.dollar_score,
-          ofs.scored_at
-        from sam_opportunities so
-        left join opportunity_filter_results ofr
-          on ofr.notice_id = so.notice_id and ofr.filter_version = ${filterVersion}
-        left join opportunity_fit_scores ofs
-          on ofs.notice_id = so.notice_id and ofs.scoring_version = ${scoringVersion}
-        order by ofs.overall_score desc nulls last, so.response_deadline nulls last
-        limit ${limit}
-      `
-    : await sql`
-        select
-          so.notice_id,
-          so.title,
-          so.solicitation_number,
-          so.naics_code,
-          so.set_aside_code,
-          so.award_amount,
-          so.posted_date,
-          so.response_deadline,
-          so.ui_link,
-          ofr.matches,
-          ofs.overall_score,
-          ofs.deliverability_score,
-          ofs.deadline_score,
-          ofs.dollar_score,
-          ofs.scored_at
-        from sam_opportunities so
-        left join opportunity_filter_results ofr
-          on ofr.notice_id = so.notice_id and ofr.filter_version = ${filterVersion}
-        left join opportunity_fit_scores ofs
-          on ofs.notice_id = so.notice_id and ofs.scoring_version = ${scoringVersion}
-        where ofr.matches = true
-        order by ofs.overall_score desc nulls last, so.response_deadline nulls last
-        limit ${limit}
-      `;
+  const rows = await sql`
+    select
+      so.notice_id,
+      so.title,
+      so.solicitation_number,
+      so.naics_code,
+      so.set_aside_code,
+      so.set_aside_description,
+      so.award_amount,
+      so.posted_date,
+      so.response_deadline,
+      so.ui_link,
+      ofr.matches,
+      ofr.set_aside_match,
+      ofs.overall_score,
+      ofs.deliverability_score,
+      ofs.deadline_score,
+      ofs.dollar_score,
+      ofs.rationale,
+      ofs.scored_at
+    from sam_opportunities so
+    join opportunity_filter_results ofr
+      on ofr.notice_id = so.notice_id and ofr.filter_version = ${filterVersion}
+    left join opportunity_fit_scores ofs
+      on ofs.notice_id = so.notice_id and ofs.scoring_version = ${scoringVersion}
+    where ofr.matches = true
+      and (${includeExpired} or so.response_deadline is null or so.response_deadline >= now())
+    order by ofs.overall_score desc nulls last, so.response_deadline asc nulls last
+    limit ${limit}
+  `;
 
   return (rows as unknown as SqlRow[]).map(mapOpportunityRow);
 }

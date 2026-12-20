@@ -4,11 +4,13 @@ export type RegistrationStatusWidgetProps = {
   status: StatusEvent | null;
 };
 
+const dateTimeFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
 function formatDateTime(value: Date): string {
-  return new Intl.DateTimeFormat("en-US", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(value);
+  return dateTimeFormatter.format(value);
 }
 
 export default function RegistrationStatusWidget({ status }: RegistrationStatusWidgetProps) {

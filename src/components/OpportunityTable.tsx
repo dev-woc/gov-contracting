@@ -18,8 +18,18 @@ function formatCurrency(value: number | null): string {
   return value === null ? "—" : currencyFormatter.format(value);
 }
 
-function formatDate(value: Date | null): string {
-  return value === null ? "—" : dateFormatter.format(value);
+function formatDate(value: Date | string | null | undefined): string {
+  if (value === null || value === undefined) {
+    return "—";
+  }
+
+  const date = value instanceof Date ? value : new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "—";
+  }
+
+  return dateFormatter.format(date);
 }
 
 function formatSubScores(opportunity: DashboardOpportunity): string | null {
@@ -57,6 +67,7 @@ export default function OpportunityTable({ opportunities }: OpportunityTableProp
           <th scope="col">Posted</th>
           <th scope="col">Response deadline</th>
           <th scope="col">Score</th>
+          <th scope="col">Eligible?</th>
         </tr>
       </thead>
       <tbody>
@@ -68,15 +79,15 @@ export default function OpportunityTable({ opportunities }: OpportunityTableProp
               <td>
                 {opportunity.uiLink !== null ? (
                   <a href={opportunity.uiLink} target="_blank" rel="noopener noreferrer">
-                    {opportunity.title}
+                    {opportunity.title ?? "—"}
                   </a>
                 ) : (
-                  opportunity.title
+                  opportunity.title ?? "—"
                 )}
               </td>
-              <td>{opportunity.solicitationNumber}</td>
-              <td>{opportunity.naicsCode}</td>
-              <td>{opportunity.setAsideCode}</td>
+              <td>{opportunity.solicitationNumber ?? "—"}</td>
+              <td>{opportunity.naicsCode ?? "—"}</td>
+              <td>{opportunity.setAsideCode ?? "—"}</td>
               <td>{formatCurrency(opportunity.awardAmount)}</td>
               <td>{formatDate(opportunity.postedDate)}</td>
               <td>{formatDate(opportunity.responseDeadline)}</td>
@@ -88,6 +99,13 @@ export default function OpportunityTable({ opportunities }: OpportunityTableProp
                     {opportunity.overallScore}
                     {subScores !== null ? <div>{subScores}</div> : null}
                   </>
+                )}
+              </td>
+              <td>
+                {opportunity.honestlyEligible ? (
+                  "Yes"
+                ) : (
+                  <span title="Requires a cert WOC doesn't hold">No (cert)</span>
                 )}
               </td>
             </tr>

@@ -18,7 +18,6 @@ const {
   getMatchedOpportunities,
   getRegistrationSummary,
   listDrafts,
-  listScoredOpportunities,
 } = await import("@/lib/dashboard/queries");
 const { FILTER_VERSION } = await import("@/lib/opportunity-filter-store");
 const { SCORING_VERSION } = await import("@/lib/fit-scoring/rules");
@@ -75,6 +74,15 @@ describe("getDashboardSummary", () => {
     expect(summary.registration).toBeNull();
     expect(summary.lastIngestionAt).toBeNull();
   });
+
+  it("filters the fit-scores join by SCORING_VERSION so multiple versions can't inflate counts", async () => {
+    const sql = createSequentialSqlStub([[], [{ total: 0 }], [{ last_finished_at: null }], []]);
+
+    await getDashboardSummary(sql);
+
+    const args = flattenCallArgs(sql);
+    expect(args).toContain(SCORING_VERSION);
+  });
 });
 
 describe("getMatchedOpportunities", () => {
@@ -119,30 +127,31 @@ describe("getMatchedOpportunities", () => {
     expect(rows.find((r) => r.noticeId === "HONEST-1")?.honestlyEligible).toBe(true);
     expect(rows.find((r) => r.noticeId === "DISHONEST-1")?.honestlyEligible).toBe(false);
   });
-});
 
-describe("listScoredOpportunities", () => {
-  it("maps a row to a typed DashboardOpportunity", async () => {
+  it("maps a full row, including the merged fields, to a typed DashboardOpportunity", async () => {
     const fakeRow = {
       notice_id: "SYNTH-NOTICE-1",
       title: "Synthetic Opportunity",
       solicitation_number: "SOL-1",
       naics_code: "541511",
       set_aside_code: "SBA",
+      set_aside_description: "Small Business Set Aside",
       award_amount: "12345.67",
       posted_date: "2026-12-01",
       response_deadline: "2026-12-20T00:00:00.000Z",
       ui_link: "https://sam.gov/opp/1",
       matches: true,
+      set_aside_match: true,
       overall_score: "82",
       deliverability_score: "90",
       deadline_score: "70",
       dollar_score: "95",
+      rationale: { notes: "fits" },
       scored_at: "2026-12-10T00:00:00.000Z",
     };
     const sql = createSqlStub([fakeRow]);
 
-    const rows = await listScoredOpportunities(sql);
+    const rows = await getMatchedOpportunities(sql);
 
     expect(rows).toEqual([
       {
@@ -151,84 +160,86 @@ describe("listScoredOpportunities", () => {
         solicitationNumber: "SOL-1",
         naicsCode: "541511",
         setAsideCode: "SBA",
+        setAsideDescription: "Small Business Set Aside",
         awardAmount: 12345.67,
         postedDate: new Date("2026-12-01"),
         responseDeadline: new Date("2026-12-20T00:00:00.000Z"),
         uiLink: "https://sam.gov/opp/1",
         matches: true,
+        honestlyEligible: true,
         overallScore: 82,
         deliverabilityScore: 90,
         deadlineScore: 70,
         dollarScore: 95,
+        rationale: { notes: "fits" },
         scoredAt: new Date("2026-12-10T00:00:00.000Z"),
       },
     ]);
   });
 
-  it("maps null sub-scores and amounts to null", async () => {
+  it("maps null sub-scores, amounts and rationale to null", async () => {
     const fakeRow = {
       notice_id: "SYNTH-NOTICE-2",
       title: null,
       solicitation_number: null,
       naics_code: null,
       set_aside_code: null,
+      set_aside_description: null,
       award_amount: null,
       posted_date: null,
       response_deadline: null,
       ui_link: null,
       matches: null,
+      set_aside_match: null,
       overall_score: null,
       deliverability_score: null,
       deadline_score: null,
       dollar_score: null,
+      rationale: null,
       scored_at: null,
     };
     const sql = createSqlStub([fakeRow]);
 
-    const [row] = await listScoredOpportunities(sql);
+    const [row] = await getMatchedOpportunities(sql);
 
     expect(row.title).toBeNull();
+    expect(row.setAsideDescription).toBeNull();
     expect(row.awardAmount).toBeNull();
     expect(row.postedDate).toBeNull();
     expect(row.overallScore).toBeNull();
     expect(row.matches).toBeNull();
+    expect(row.rationale).toBeNull();
+    // set_aside_match is falsy, so default-eligible per the honest-eligibility rule.
+    expect(row.honestlyEligible).toBe(true);
   });
 
-  it("orders by overall score descending then response deadline, filtered to matches", async () => {
+  it("filters to matches, excludes expired deadlines, joins on scoring_version and orders by score", async () => {
     const sql = createSqlStub([]);
 
-    await listScoredOpportunities(sql);
+    await getMatchedOpportunities(sql);
 
     const args = flattenCallArgs(sql).join(" ");
-    expect(args).toContain("overall_score desc nulls last");
-    expect(args).toContain("response_deadline nulls last");
     expect(args).toContain("ofr.matches = true");
+    expect(args).toContain("response_deadline >= now()");
+    expect(args).toContain("scoring_version");
+    expect(args).toContain("overall_score desc nulls last");
   });
 
-  it("omits the matches filter when includeUnmatched is set", async () => {
+  it("passes the default filter version, scoring version and limit as query parameters", async () => {
     const sql = createSqlStub([]);
 
-    await listScoredOpportunities(sql, { includeUnmatched: true });
-
-    const args = flattenCallArgs(sql).join(" ");
-    expect(args).not.toContain("ofr.matches = true");
-  });
-
-  it("passes the default filter and scoring versions as query parameters", async () => {
-    const sql = createSqlStub([]);
-
-    await listScoredOpportunities(sql);
+    await getMatchedOpportunities(sql);
 
     const args = flattenCallArgs(sql);
     expect(args).toContain(FILTER_VERSION);
     expect(args).toContain(SCORING_VERSION);
-    expect(args).toContain(100);
+    expect(args).toContain(200);
   });
 
   it("passes explicit filter version, scoring version and limit as query parameters", async () => {
     const sql = createSqlStub([]);
 
-    await listScoredOpportunities(sql, {
+    await getMatchedOpportunities(sql, {
       filterVersion: "2099-01-01",
       scoringVersion: "2099-01-02",
       limit: 7,
@@ -238,6 +249,15 @@ describe("listScoredOpportunities", () => {
     expect(args).toContain("2099-01-01");
     expect(args).toContain("2099-01-02");
     expect(args).toContain(7);
+  });
+
+  it("passes includeExpired as a query parameter when set", async () => {
+    const sql = createSqlStub([]);
+
+    await getMatchedOpportunities(sql, { includeExpired: true });
+
+    const args = flattenCallArgs(sql);
+    expect(args).toContain(true);
   });
 });
 
