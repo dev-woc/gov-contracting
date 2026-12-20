@@ -113,3 +113,29 @@ export function getPoolLlmFitModel(
 
   return value;
 }
+
+export function getPoolLlmDraftModel(
+  env: Partial<Record<string, string>> = process.env,
+): string {
+  const value = env.POOL_LLM_DRAFT_MODEL;
+
+  if (!value) {
+    return getPoolLlmFitModel(env);
+  }
+
+  return value;
+}
+
+export function getQuoteDraftMinScore(
+  env: Partial<Record<string, string>> = process.env,
+): number {
+  const value = env.QUOTE_DRAFT_MIN_SCORE;
+
+  if (!value) {
+    return 70;
+  }
+
+  const parsed = parseInt(value, 10);
+
+  return Number.isFinite(parsed) ? parsed : 70;
+}
