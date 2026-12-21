@@ -1,3 +1,6 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import type { DashboardOpportunity } from "@/lib/dashboard/queries";
 
 export type OpportunityTableProps = {
@@ -50,7 +53,103 @@ function formatSubScores(opportunity: DashboardOpportunity): string | null {
   return parts.length === 0 ? null : parts.join(" / ");
 }
 
+type SortKey = "title" | "awardAmount" | "postedDate" | "responseDeadline" | "overallScore";
+type SortDirection = "asc" | "desc";
+
+type SortableColumn = {
+  key: SortKey;
+  label: string;
+};
+
+const SORTABLE_COLUMNS: SortableColumn[] = [
+  { key: "title", label: "Title" },
+  { key: "awardAmount", label: "Award amount" },
+  { key: "postedDate", label: "Posted" },
+  { key: "responseDeadline", label: "Response deadline" },
+  { key: "overallScore", label: "Score" },
+];
+
+// Deadlines are the one column where "no deadline" should sort after every
+// real date, no matter which direction the user picked -- an opportunity
+// with an unknown deadline isn't a more or less urgent one, it's unranked.
+function isMissing(value: unknown): boolean {
+  return value === null || value === undefined;
+}
+
+function toComparable(value: unknown): number {
+  if (value instanceof Date) {
+    return value.getTime();
+  }
+
+  if (typeof value === "string") {
+    const parsed = new Date(value).getTime();
+    return Number.isNaN(parsed) ? Number.POSITIVE_INFINITY : parsed;
+  }
+
+  if (typeof value === "number") {
+    return value;
+  }
+
+  return Number.POSITIVE_INFINITY;
+}
+
+function compareOpportunities(
+  a: DashboardOpportunity,
+  b: DashboardOpportunity,
+  key: SortKey,
+  direction: SortDirection,
+): number {
+  const sign = direction === "asc" ? 1 : -1;
+
+  if (key === "title") {
+    return (a.title ?? "").localeCompare(b.title ?? "") * sign;
+  }
+
+  const aMissing = isMissing(a[key]);
+  const bMissing = isMissing(b[key]);
+
+  // Missing values always sort last, independent of direction.
+  if (aMissing && bMissing) return 0;
+  if (aMissing) return 1;
+  if (bMissing) return -1;
+
+  const aValue = toComparable(a[key]);
+  const bValue = toComparable(b[key]);
+
+  if (aValue === bValue) {
+    return 0;
+  }
+
+  return (aValue < bValue ? -1 : 1) * sign;
+}
+
+// Default: fit score high-to-low, then soonest deadline first -- mirrors the
+// SQL ORDER BY in getMatchedOpportunities so the table matches the server
+// sort until a user clicks a header.
+const DEFAULT_SORT_KEY: SortKey = "overallScore";
+const DEFAULT_SORT_DIRECTION: SortDirection = "desc";
+
 export default function OpportunityTable({ opportunities }: OpportunityTableProps) {
+  const [sortKey, setSortKey] = useState<SortKey>(DEFAULT_SORT_KEY);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(DEFAULT_SORT_DIRECTION);
+
+  const sortedOpportunities = useMemo(() => {
+    const copy = [...opportunities];
+    copy.sort((a, b) => compareOpportunities(a, b, sortKey, sortDirection));
+    return copy;
+  }, [opportunities, sortKey, sortDirection]);
+
+  function handleSortClick(key: SortKey) {
+    if (key === sortKey) {
+      setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      // Deadlines and dates read most naturally soonest/oldest first;
+      // score reads most naturally highest first.
+      setSortDirection(key === "overallScore" ? "desc" : "asc");
+    }
+  }
+
   if (opportunities.length === 0) {
     return <p>No matching opportunities ingested yet.</p>;
   }
@@ -59,19 +158,16 @@ export default function OpportunityTable({ opportunities }: OpportunityTableProp
     <table>
       <thead>
         <tr>
-          <th scope="col">Title</th>
+          {SORTABLE_COLUMNS.slice(0, 1).map((column) => renderHeader(column))}
           <th scope="col">Solicitation #</th>
           <th scope="col">NAICS</th>
           <th scope="col">Set-aside</th>
-          <th scope="col">Award amount</th>
-          <th scope="col">Posted</th>
-          <th scope="col">Response deadline</th>
-          <th scope="col">Score</th>
+          {SORTABLE_COLUMNS.slice(1).map((column) => renderHeader(column))}
           <th scope="col">Eligible?</th>
         </tr>
       </thead>
       <tbody>
-        {opportunities.map((opportunity) => {
+        {sortedOpportunities.map((opportunity) => {
           const subScores = formatSubScores(opportunity);
 
           return (
@@ -114,4 +210,33 @@ export default function OpportunityTable({ opportunities }: OpportunityTableProp
       </tbody>
     </table>
   );
+
+  function renderHeader(column: SortableColumn) {
+    const isActive = sortKey === column.key;
+    const arrow = isActive ? (sortDirection === "asc" ? " \u25B2" : " \u25BC") : "";
+
+    return (
+      <th
+        scope="col"
+        key={column.key}
+        aria-sort={isActive ? (sortDirection === "asc" ? "ascending" : "descending") : "none"}
+      >
+        <button
+          type="button"
+          onClick={() => handleSortClick(column.key)}
+          style={{
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            font: "inherit",
+            fontWeight: isActive ? 700 : 400,
+            padding: 0,
+          }}
+        >
+          {column.label}
+          {arrow}
+        </button>
+      </th>
+    );
+  }
 }
