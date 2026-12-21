@@ -47,4 +47,4 @@ CREATE TABLE IF NOT EXISTS sam_ingestion_runs (
 );
 
 -- See db/migrations/ for standalone migrations (e.g. opportunity_filter_results,
--- opportunity_fit_scores).
+-- opportunity_fit_scores, opportunity_quote_drafts).

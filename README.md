@@ -146,6 +146,42 @@ The migration in `db/migrations/0002_opportunity_fit_scores.sql` is
 committed for reference only — same manual-apply rule as the other
 migrations above.
 
+## Draft quote generator
+
+For opportunities that already have a high fit score, a pool-LLM call
+(`src/lib/quote-drafts/pool-llm.ts`) drafts a quote/response, constrained to
+true facts about Way Of Code LLC only (`src/config/company-profile.ts`) —
+no invented past performance, certifications, set-aside eligibility,
+prices, or timelines. A deterministic review pass
+(`src/lib/quote-drafts/review.ts`, no LLM) scans the draft for
+fabrication-risk language, prepends the company's true-status disclaimer
+and a "DRAFT — NOT SUBMITTED" footer, and stores it either
+`pending_review` or `flagged` — never approved, never sent.
+`src/lib/quote-drafts/run.ts` ties selection, drafting, and storage
+together; there is a cron route
+(`src/app/api/cron/quote-drafts/route.ts`) but, like `fit-score`, **no
+schedule is configured** for it in `vercel.json` yet — run it manually or
+on-demand.
+
+**This system has no send path.** It only ever produces a stored draft for
+Jordan to review by hand; nothing here posts to Discord, emails anyone, or
+submits anything to SAM.gov.
+
+Env vars:
+
+- `POOL_LLM_DRAFT_MODEL` — optional. Model ID for drafting calls; falls
+  back to `POOL_LLM_FIT_MODEL` (via `getPoolLlmFitModel()`) when unset.
+  Read via `getPoolLlmDraftModel()`.
+- `QUOTE_DRAFT_MIN_SCORE` — optional, defaults to `70`. Minimum
+  `overall_score` (from `opportunity_fit_scores`) a scored opportunity
+  needs before a draft is generated for it. Read via
+  `getQuoteDraftMinScore()`. The PRD's "top 20%, at most 5/week" defaults
+  (`docs/PRD.md` §7) are marked "TBD (Jordan)"; this fixed threshold and a
+  fixed per-run cap of 5 are a placeholder until Jordan sets real values.
+
+The migration in `db/migrations/0003_opportunity_quote_drafts.sql` is
+committed for reference only — same manual-apply rule as the other
+migrations above.
 ## Dashboard
 
 Three read-only routes, all server components that query the database
