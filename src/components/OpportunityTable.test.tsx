@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import OpportunityTable from "@/components/OpportunityTable";
 import type { DashboardOpportunity } from "@/lib/dashboard/queries";
 
@@ -96,5 +96,41 @@ describe("OpportunityTable", () => {
     );
 
     expect(within(container).getByText("Test opportunity title")).toBeDefined();
+  });
+
+  it("sorts by response deadline, soonest first, when that header is clicked", () => {
+    const { container } = render(
+      <OpportunityTable
+        opportunities={[
+          makeOpportunity({
+            noticeId: "LATER",
+            title: "Later deadline",
+            responseDeadline: new Date("2027-03-01T00:00:00Z"),
+          }),
+          makeOpportunity({
+            noticeId: "NO-DEADLINE",
+            title: "No deadline",
+            responseDeadline: null,
+          }),
+          makeOpportunity({
+            noticeId: "SOONEST",
+            title: "Soonest deadline",
+            responseDeadline: new Date("2027-01-01T00:00:00Z"),
+          }),
+        ]}
+      />,
+    );
+
+    const scope = within(container);
+
+    fireEvent.click(scope.getByRole("button", { name: /Response deadline/ }));
+
+    const titleCells = scope.getAllByRole("row").slice(1).map((row) => within(row).getAllByRole("cell")[0].textContent);
+    expect(titleCells).toEqual(["Soonest deadline", "Later deadline", "No deadline"]);
+
+    fireEvent.click(scope.getByRole("button", { name: /Response deadline/ }));
+
+    const reversedTitleCells = scope.getAllByRole("row").slice(1).map((row) => within(row).getAllByRole("cell")[0].textContent);
+    expect(reversedTitleCells).toEqual(["Later deadline", "Soonest deadline", "No deadline"]);
   });
 });
